@@ -319,3 +319,51 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 });
+// Persistent display preferences
+document.addEventListener("DOMContentLoaded", () => {
+    async function saveDisplayPreferences() {
+        const body = document.body;
+        const csrf = document.querySelector(
+            'meta[name="csrf-token"]'
+        );
+
+        if (!csrf) return;
+
+        try {
+            const response = await fetch(
+                "/preferences/display",
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrf.content
+                    },
+                    body: JSON.stringify({
+                        theme: body.classList.contains("dark")
+                            ? "dark" : "light",
+                        accessibility:
+                            body.classList.contains("accessible")
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Preference save failed");
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Unable to save display preferences.");
+        }
+    }
+
+    ["themeButton", "accessibilityButton"].forEach(id => {
+        const button = document.getElementById(id);
+
+        if (button) {
+            button.addEventListener("click", () => {
+                setTimeout(saveDisplayPreferences, 0);
+            });
+        }
+    });
+});

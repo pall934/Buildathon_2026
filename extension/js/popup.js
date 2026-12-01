@@ -1,0 +1,6 @@
+const t=document.getElementById('text'),s=document.getElementById('status');
+document.getElementById('capture').onclick=async()=>{try{const [tab]=await chrome.tabs.query({active:true,currentWindow:true});const [r]=await chrome.scripting.executeScript({target:{tabId:tab.id},func:()=>String(window.getSelection()).slice(0,2000)});t.value=r.result;s.textContent='Review before copying.';}catch(e){s.textContent='Selection unavailable on this page.';}};
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);s.textContent='Copied. Paste into HealthLens.';}catch(e){s.textContent='Copy failed.';}};
+document.getElementById('read').onclick=()=>{const v=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith(document.getElementById('lang').value));if(!v){s.textContent='No local voice available for selected language.';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.value);u.voice=v;speechSynthesis.speak(u);};
+
+document.getElementById('sendLocal').addEventListener('click',()=>{const value=document.getElementById('text').value.slice(0,2000);if(value)chrome.tabs.create({url:'http://127.0.0.1:5000/healthlens/#selection='+encodeURIComponent(value)});});

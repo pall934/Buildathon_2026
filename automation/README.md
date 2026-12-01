@@ -1,0 +1,1 @@
+Import each workflow into local n8n. Replace the placeholder header with the token from automation/credentials/local_token.txt. Test the HTTP node, then activate the workflow. Keep the token private. Notifications are in-app only; no SMS or email. Both servers must run. Weekly summary is deduplicated by week. Caregiver alerts require current medication access.

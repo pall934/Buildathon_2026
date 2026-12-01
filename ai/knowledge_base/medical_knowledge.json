@@ -1,0 +1,89 @@
+
+[
+    {
+        "id": "KB001",
+        "title": "Complete Blood Count",
+        "category": "laboratory",
+        "keywords": [
+            "cbc", "blood count", "hemoglobin",
+            "platelets", "neutrophils", "lymphocytes",
+            "mcv", "mch", "rdw", "blood test"
+        ],
+        "content": "A complete blood count measures several components of blood, including red blood cells, white blood cells, hemoglobin and platelets. Results must be interpreted using the laboratory reference ranges and clinical context.",
+        "source": "MedlinePlus",
+        "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+    },
+    {
+        "id": "KB002",
+        "title": "Blood Glucose",
+        "category": "laboratory",
+        "keywords": [
+            "glucose", "blood sugar", "diabetes",
+            "fasting", "sugar"
+        ],
+        "content": "Blood glucose tests measure the amount of glucose in the blood. Interpretation depends on the type of test, fasting status and clinical circumstances. A single result may not establish a diagnosis.",
+        "source": "MedlinePlus",
+        "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+    },
+    {
+        "id": "KB003",
+        "title": "Cholesterol",
+        "category": "laboratory",
+        "keywords": [
+            "cholesterol", "hdl", "ldl",
+            "triglycerides", "lipid"
+        ],
+        "content": "Cholesterol tests help assess blood lipid levels and cardiovascular risk. Results should be interpreted together with other health information by a qualified healthcare professional.",
+        "source": "MedlinePlus",
+        "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+    },
+    {
+        "id": "KB004",
+        "title": "Laboratory Reference Ranges",
+        "category": "laboratory",
+        "keywords": [
+            "reference", "range", "abnormal",
+            "normal", "high", "low", "report"
+        ],
+        "content": "Laboratory reference ranges may vary by testing method, laboratory and patient characteristics. A result outside a reference range does not automatically establish a disease.",
+        "source": "MedlinePlus",
+        "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+    },
+    {
+        "id": "KB005",
+        "title": "Medication Safety",
+        "category": "medication",
+        "keywords": [
+            "medicine", "medication", "tablet",
+            "capsule", "dosage", "prescription",
+            "interaction", "drug", "allergy"
+        ],
+        "content": "Patients should follow instructions from their prescribing healthcare professional. Medication names, strengths, allergies and possible interactions should be checked with a doctor or pharmacist. Do not independently change prescribed doses.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/initiatives/medication-without-harm"
+    },
+    {
+        "id": "KB006",
+        "title": "Physical Activity",
+        "category": "wellness",
+        "keywords": [
+            "exercise", "walking", "fitness",
+            "activity", "physical"
+        ],
+        "content": "Regular physical activity supports general health. Appropriate activity depends on individual health conditions, physical ability and professional guidance.",
+        "source": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+    },
+    {
+        "id": "KB007",
+        "title": "Emergency Assistance",
+        "category": "emergency",
+        "keywords": [
+            "emergency", "ambulance", "unconscious",
+            "breathing", "severe bleeding"
+        ],
+        "content": "Potentially life-threatening symptoms require immediate professional assessment. In India, the emergency response number is 112. An AI assistant is not an emergency response service.",
+        "source": "Emergency Response Support System India",
+        "url": "https://112.gov.in/"
+    }
+]

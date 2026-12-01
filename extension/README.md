@@ -1,0 +1,1 @@
+Open chrome://extensions, enable Developer mode, choose Load unpacked, select D:\AyuSphere\extension. Select public text on a normal webpage, open the extension, capture, review, copy, and paste into the authenticated local HealthLens page. No automatic transmission. Restricted browser pages cannot be captured.
