@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ module_title }} | AyuSphere
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ module_title }}</h1>
+
+<div class="card">
+
+    <div class="stat-icon">✚</div>
+
+    <h2>{{ module_title }}</h2>
+
+    <p class="muted">
+        This module is awaiting implementation.
+        Its healthcare services are not yet available.
+    </p>
+
+    <a class="btn"
+       href="{{ url_for('portal.dashboard') }}">
+        Return to dashboard
+    </a>
+
+</div>
+
+{% endblock %}

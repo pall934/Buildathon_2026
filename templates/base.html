@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="{{ ayu_language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{% block title %}AyuSphere{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#087f8c">
+<link rel="stylesheet" href="/static/css/fast_accessibility.css">
+<style>main button, .main-content button {font:inherit} .card {margin-block:16px} form label {display:block;margin:8px 0} form button:not([class]) {padding:9px 15px;border:1px solid #168b94;border-radius:7px;background:#087e89;color:white;cursor:pointer;margin:6px 4px 6px 0} form button:disabled {opacity:.5;cursor:not-allowed} form input[type=checkbox] {width:auto;display:inline-block} </style><link rel="stylesheet" href="/static/css/ayu_market.css"><link rel="stylesheet" href="{{ url_for('static',filename='css/ayu_visual.css') }}">
+<link rel="stylesheet" href="/static/css/live_calls.css"><link rel="stylesheet" href="{{ url_for('static',filename='css/ayu_finish.css') }}">
+</head>
+
+<body class="{{ 'dark' if current_user.theme=='dark' else '' }} {{ 'accessible' if current_user.accessibility else '' }}" data-theme="{{ current_user.theme }}" data-accessible="{{ 'true' if current_user.accessibility else 'false' }}">
+<a class="ayu-skip" href="#mainContent">{{ tr('Skip to content') }}</a>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>AyuSphere</h2>
+                <small>Intelligent Healthcare</small>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="avatar">
+                {{ current_user.name[0] | upper }}
+            </div>
+            <div>
+                <strong>{{ current_user.name }}</strong>
+                <small>{{ current_user.role | capitalize }}</small>
+            </div>
+        </div>
+
+        <nav id="navigation">
+
+            <div class="nav-heading">{{ tr('WORKSPACE') }}</div>
+
+            <a href="{{ url_for('portal.dashboard') }}"
+               class="nav-link">
+                <span>▦</span> {{ tr('Dashboard') }}
+            </a>
+
+            {% if current_user.role == 'patient' %}
+
+                {% set modules = [
+                    ('AI Health Assistant', 'ai', '✦'),
+                    ('Medical Reports', 'reports', '▤'),
+                    ('Prescriptions', 'prescriptions', '℞'),
+                    ('Medications', 'medications', '✚'),
+                    ('Medication Safety', 'medication-safety', '✓'),
+                    ('Appointments', 'appointments', '▣'),
+                    ('Consultations', 'consultations', '◉'),
+                    ('Messages', 'messages', '✉'),
+                    ('Health Analytics', 'analytics', '▥'),
+                    ('Symptom Diary', 'symptoms', '♡'),
+                    ('Caregiver Access', 'caregiver-access', '♧'),
+                    ('Emergency QR', 'emergency', '✚'),
+                    ('Medical Expenses', 'expenses', '₹'),
+                    ('Document Vault', 'documents', '▤'),
+                    ('Health Education', 'education', '▧'),
+                    ('HealthLens AI', 'healthlens', '✦'),
+                    ('Health Timeline', 'timeline', '◷'),
+                    ('Visit Preparation', 'visit-preparation', '▤')
+                ] %}
+
+            {% elif current_user.role == 'doctor' %}
+
+                {% set modules = [
+                    ('Appointments', 'appointments', '▣'),
+                    ('Availability', 'availability', '◷'),
+                    ('Patient Management', 'patients', '♧'),
+                    ('Consultations', 'consultations', '◉'),
+                    ('Messages', 'messages', '✉'),
+                    ('Prescriptions', 'prescriptions', '℞'),
+                    ('AI Assistant', 'ai', '✦')
+                ] %}
+
+            {% elif current_user.role == 'caregiver' %}
+
+                {% set modules = [
+                    ('Authorized Patients', 'family', '♧'),
+                    ('Medication Monitoring', 'monitoring', '✚'),
+                    ('Appointments', 'appointments', '▣'),
+                    ('Health Alerts', 'notifications', '◉')
+                ] %}
+
+            {% else %}
+
+                {% set modules = [
+                    ('User Management', 'users', '♧'),
+                    ('Doctor Verification', 'verification', '✓'),
+                    ('AI Activity', 'ai-activity', '✦'),
+                    ('Audit Logs', 'audit', '▤'),
+                    ('Automation', 'automation', '⚙'),
+                    ('Knowledge Base', 'knowledge', '▧'),
+                    ('Medication Database', 'drug-database', '℞'),
+                    ('Backup and Restore', 'backups', '▣'),
+                    ('System Monitoring', 'system', '▥')
+                ] %}
+
+            {% endif %}
+
+            {% for label, slug, symbol in modules %}
+                <a href="{{ url_for('ui.module', slug=slug) }}"
+                   class="nav-link">
+                    <span>{{ symbol }}</span> {{ tr(label) }}
+                </a>
+            {% endfor %}
+
+            {% if current_user.role=='doctor' %}<a class="nav-link" href="{{ url_for('documents.shared') }}">Shared documents</a>{% endif %}<div class="nav-heading">{{ tr('PREFERENCES') }}</div>
+
+            <a href="{{ url_for('ui.module', slug='profile') }}"
+               class="nav-link">
+                <span>♙</span> {{ tr('My Profile') }}
+            </a>
+
+            <a href="{{ url_for('ui.module', slug='settings') }}"
+               class="nav-link">
+                <span>⚙</span> {{ tr('Settings') }}
+            </a>
+
+            <a href="{{ url_for('ui.module', slug='notifications') }}"
+               class="nav-link">
+                <span>◉</span> {{ tr('Notifications') }}
+            </a>
+
+        {% for slug,label in [('privacy','Privacy and Data'),('consent','Consent Management'),('exports','Data Export')] %}<a class="nav-link" href="{{ url_for('ui.module',slug=slug) }}">{{ tr(label) }}</a>{% endfor %}
+{% if current_user.role in ('patient','doctor') %}<a class="nav-link" href="{{ url_for('ui.specialized') }}">{{ tr('Specialized AI Assistants') }}</a>{% endif %}
+</nav>
+
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}"
+              class="logout-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button class="logout-button" type="submit">
+                {{ tr('Sign out') }}
+            </button>
+        </form>
+
+    </aside>
+
+    <section class="workspace">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuToggle"
+                        class="icon-button"
+                        aria-label="{{ tr('Toggle navigation') }}">☰</button>
+
+                <div>
+                    <strong>{{ tr('Healthcare Workspace') }}</strong>
+                    <small id="currentDate"></small>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+<form method="post" action="{{ url_for('ui.language') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="language" aria-label="Language"><option value="en" {% if ayu_language=='en' %}selected{% endif %}>English</option><option value="hi" {% if ayu_language=='hi' %}selected{% endif %}>हिन्दी</option><option value="kn" {% if ayu_language=='kn' %}selected{% endif %}>ಕನ್ನಡ</option></select><button type="submit">✓</button></form>
+
+                <button class="icon-button"
+                        id="voiceButton"
+                        title="{{ tr('Voice navigation') }}"
+                        aria-label="{{ tr('Voice navigation') }}">🎙</button>
+
+                <button class="icon-button"
+                        id="readButton"
+                        title="{{ tr('Read page aloud') }}"
+                        aria-label="{{ tr('Read page aloud') }}">🔊</button>
+
+                <button class="icon-button"
+                        id="accessibilityButton"
+                        title="{{ tr('Large text mode') }}"
+                        aria-label="{{ tr('Large text mode') }}">A+</button>
+
+                <button class="icon-button"
+                        id="themeButton"
+                        title="{{ tr('Toggle dark mode') }}"
+                        aria-label="{{ tr('Toggle dark mode') }}">☾</button>
+
+                <span class="system-status" id="systemStatus">
+                    Checking server
+                </span>
+
+            </div>
+
+        </header>
+
+        <main class="main-content" id="mainContent" tabindex="-1">
+
+            {% for category, message in
+               get_flashed_messages(with_categories=true) %}
+
+                <div class="alert {{ category }}" role="alert">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+            {% block content %}{% endblock %}
+
+        </main>
+
+        <footer>
+            AyuSphere &copy; 2026 |
+            Local-first healthcare platform |
+            Development prototype
+        </footer>
+
+    </section>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+
+<script src="/static/js/pwa.js" defer></script>
+{% if current_user.role in ("patient","doctor") %}<aside id="ayu-live" hidden aria-live="polite"><div data-status></div><div data-calls></div></aside><script src="/static/js/live_calls.js" defer></script>{% endif %}<script src="{{ url_for('static',filename='js/ayu_finish.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Shared documents</h1>{% for r in rows %}<p>{{ r.title }} <a href="{{ url_for('documents.download',rid=r.id) }}">{{ tr('Download') }}</a></p>{% else %}<p>No authorized documents.</p>{% endfor %}{% endblock %}

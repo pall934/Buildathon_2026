@@ -1,0 +1,8 @@
+button, a, input, select, textarea { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #168bba; outline-offset: 3px; }
+main img, main video { max-width: 100%; height: auto; }
+main { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width: 600px) { .topbar-actions { flex-wrap: wrap; } main input, main select, main textarea { max-width: 100%; } main table { display: block; overflow-x: auto; } }
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.ayu-skip{position:absolute;left:12px;top:-100px;z-index:99999;padding:12px;background:#fff;color:#111}.ayu-skip:focus{top:12px} :focus-visible{outline:3px solid #e6a326;outline-offset:3px}

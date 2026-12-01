@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Report Comparison | AyuSphere{% endblock %}
+
+{% block content %}
+
+<h1>Medical Report Comparison</h1>
+
+<div class="stats-grid">
+
+    <div class="card">
+        <p class="muted">Previous Report</p>
+        <h3>{{ old.title }}</h3>
+        <p>{{ old.report_date }}</p>
+    </div>
+
+    <div class="card">
+        <p class="muted">Current Report</p>
+        <h3>{{ new.title }}</h3>
+        <p>{{ new.report_date }}</p>
+    </div>
+
+</div>
+
+<h2 class="section-title">Measurement Changes</h2>
+
+<div class="card table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Test</th>
+                <th>Previous</th>
+                <th>Current</th>
+                <th>Change</th>
+                <th>Previous Status</th>
+                <th>Current Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for row in results %}
+
+            <tr>
+                <td>{{ row.test }}</td>
+                <td>{{ row.old_value }} {{ row.unit }}</td>
+                <td>{{ row.new_value }} {{ row.unit }}</td>
+                <td>{{ "%+.3f"|format(row.difference) }}</td>
+                <td>{{ row.old_status }}</td>
+                <td>{{ row.new_status }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6">
+                    No matching verified measurements found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<p class="muted">
+    Comparisons use matching test names and units.
+    Differences do not necessarily indicate improvement
+    or deterioration. Laboratory methods and reference
+    ranges may differ.
+</p>
+
+<a class="btn" href="{{ url_for('reports.index') }}">
+    Back to Reports
+</a>
+
+{% endblock %}

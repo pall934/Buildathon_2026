@@ -1,0 +1,17 @@
+{
+  "name": "AyuSphere",
+  "short_name": "AyuSphere",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#087f8c",
+  "icons": [
+    {
+      "src": "/static/icons/ayu.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

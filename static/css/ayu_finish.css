@@ -1,0 +1,13 @@
+
+:root{--ayu-action:#087e80;--ayu-action-hover:#066668;--ayu-danger:#b91c1c}
+.main-content{max-width:1440px!important;width:100%;box-sizing:border-box;margin-inline:auto;padding:clamp(16px,2.5vw,36px)!important}
+.main-content button:not([hidden]),.main-content input[type=submit],.main-content .btn,.main-content a.ayu-action{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;padding:10px 16px;border:1px solid transparent;border-radius:10px;background:var(--ayu-action);color:white;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.3;transition:background .15s,box-shadow .15s;box-sizing:border-box}
+.main-content button:hover,.main-content a.ayu-action:hover,.main-content .btn:hover{background:var(--ayu-action-hover);color:white;box-shadow:0 3px 10px #087e8030}
+.main-content button:disabled{opacity:.5;cursor:not-allowed}.main-content :focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+.main-content button[hidden]{display:none!important}.main-content button[data-tone=danger],#endCall{background:var(--ayu-danger)!important;color:white!important}.main-content button[data-tone=video]{background:#2563eb!important}
+.main-content button svg,.main-content a.ayu-action svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main-content input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.main-content select,.main-content textarea{border:1px solid #94a3b8;border-radius:9px;padding:10px;max-width:100%;font:inherit;box-sizing:border-box}
+.main-content form button{margin:4px 3px 4px 0}.main-content .card{border-radius:15px}.ayu-status-pill{display:inline-block;padding:4px 10px;border-radius:20px;background:#dbeafe;color:#1e40af;font-weight:600;font-size:.85em}
+#call{background:#172b36;color:#f8fafc;padding:24px;border-radius:18px;margin-block:20px}#call video{background:#304652;border-radius:12px;max-width:100%;width:46%;min-height:130px;object-fit:contain}#call button{margin:5px}#callStatus{padding:12px;background:#304652;border-radius:9px;color:white}#call h2,#call p{color:white}
+.ayu-help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-block:16px}.ayu-help-grid .card{padding:20px}.ayu-empty-guide{margin-block:20px;padding:18px;border:1px solid #94a3b8;border-radius:12px}.ayu-empty-guide p{margin-block:8px}
+@media(max-width:600px){#call video{width:100%}.main-content button:not([hidden]){max-width:100%;white-space:normal}}@media(prefers-reduced-motion:reduce){.main-content button{transition:none}}

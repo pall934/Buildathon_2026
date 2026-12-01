@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Register | AyuSphere</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #eef7f6;
+            font-family: Arial, sans-serif;
+            color: #183b42;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px #12333318;
+        }
+        h1 { color: #087f8c; }
+        label { display: block; margin-top: 14px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #ccdadd;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        a { color: #087f8c; }
+        .alert {
+            padding: 12px;
+            background: #eef2f5;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h1>AyuSphere</h1>
+    <h2>Create your account</h2>
+
+    {% for category, message in
+       get_flashed_messages(with_categories=true) %}
+        <div class="alert" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="name">Full name</label>
+        <input id="name" name="name"
+               maxlength="120" required>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email"
+               name="email" maxlength="150" required>
+
+        <label for="role">Account type</label>
+        <select id="role" name="role">
+            <option value="patient">Patient</option>
+            <option value="doctor">Doctor</option>
+            <option value="caregiver">Caregiver</option>
+        </select>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               name="password"
+               autocomplete="new-password"
+               minlength="8" maxlength="128" required>
+
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" type="password"
+               name="confirm_password"
+               autocomplete="new-password" required>
+
+        <button type="submit">Create account</button>
+
+    </form>
+
+    <p>
+        Already registered?
+        <a href="{{ url_for('auth.login') }}">Sign in</a>
+    </p>
+
+    <small>
+        Doctor accounts require administrator verification.
+        Use fictional information during development.
+    </small>
+
+</div>
+
+</body>
+</html>

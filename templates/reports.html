@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Medical Reports | AyuSphere{% endblock %}
+
+{% block content %}
+
+<h1>{{ tr('Medical Reports') }}</h1>
+
+<p class="muted">
+    Upload, extract and compare medical reports using offline OCR.
+</p>
+
+<div class="card">
+
+    <h2>Upload Medical Report</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label>Report title</label>
+            <input name="title" maxlength="200"
+                   placeholder="Example: Blood Test" required>
+        </div>
+
+        <div class="form-group">
+            <label>Report type</label>
+            <select name="report_type">
+                <option>Blood Test</option>
+                <option>Urine Test</option>
+                <option>Thyroid Test</option>
+                <option>Lipid Profile</option>
+                <option>Liver Function Test</option>
+                <option>Kidney Function Test</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Report date</label>
+            <input type="date" name="report_date"
+                   value="{{ today }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select report</label>
+            <input type="file" name="file"
+                   accept=".pdf,.jpg,.jpeg,.png" required>
+        </div>
+
+        <p class="muted">
+            Maximum upload: 20 MB. PDF limit: 20 pages.
+            OCR may take several minutes.
+        </p>
+
+        <button class="btn" type="submit">
+            {{ tr('Upload and Analyze') }}
+        </button>
+
+    </form>
+
+</div>
+
+<h2 class="section-title">Saved Reports</h2>
+
+<div class="card table-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>{{ tr('Title') }}</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>{{ tr('Action') }}</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for report in records %}
+
+            <tr>
+                <td>{{ report.title }}</td>
+                <td>{{ report.report_type }}</td>
+                <td>{{ report.report_date }}</td>
+                <td>
+                    <a class="btn"
+                       href="{{ url_for('reports.detail',
+                                report_id=report.id) }}">
+                        View
+                    </a>
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4">No reports uploaded yet.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+{% if records|length >= 2 %}
+
+<h2 class="section-title">Compare Reports</h2>
+
+<div class="card">
+
+    <form method="POST"
+          action="{{ url_for('reports.compare') }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label>Previous report</label>
+            <select name="old_id">
+                {% for report in records %}
+                <option value="{{ report.id }}">
+                    {{ report.title }} — {{ report.report_date }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Current report</label>
+            <select name="new_id">
+                {% for report in records %}
+                <option value="{{ report.id }}">
+                    {{ report.title }} — {{ report.report_date }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn" type="submit">
+            Compare Reports
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

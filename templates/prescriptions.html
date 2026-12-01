@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Prescription Management</h1>
+    <p>
+        Upload, extract and review your prescriptions.
+    </p>
+</div>
+
+<div class="card">
+
+    <h2>{{ tr('Upload Prescription') }}</h2>
+
+    <p>
+        Supported formats: PDF, JPG, JPEG and PNG.
+        Maximum file size: 20 MB.
+    </p>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+
+            <label for="prescription">
+                Select Prescription
+            </label>
+
+            <input type="file"
+                   id="prescription"
+                   name="prescription"
+                   accept=".pdf,.jpg,.jpeg,.png"
+                   required>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            {{ tr('Upload and Analyze') }}
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>{{ tr('Prescription History') }}</h2>
+
+    {% if records %}
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Prescription</th>
+                    <th>{{ tr('Uploaded') }}</th>
+                    <th>{{ tr('Status') }}</th>
+                    <th>{{ tr('Action') }}</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>
+                        Prescription #{{ record.id }}
+                    </td>
+
+                    <td>
+                        {{ record.created_at.strftime(
+                            '%d-%m-%Y'
+                        ) }}
+                    </td>
+
+                    <td>
+
+                        {% if record.verified %}
+
+                            User-reviewed
+
+                        {% else %}
+
+                            Pending Review
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a class="btn btn-primary"
+                           href="{{ url_for(
+                               'prescriptions.detail',
+                               prescription_id=record.id
+                           ) }}">
+
+                            {{ tr('View Prescription') }}
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No prescriptions uploaded yet.</p>
+
+    {% endif %}
+
+</div>
+
+<div class="card">
+
+    <h3>Important Safety Information</h3>
+
+    <p>
+        OCR may incorrectly identify medicine names,
+        dosages and instructions.
+        Always compare extracted information with
+        the original prescription.
+    </p>
+
+    <p>
+        AyuSphere does not prescribe medicines or
+        authorize changes to prescribed treatment.
+    </p>
+
+</div>
+
+{% endblock %}

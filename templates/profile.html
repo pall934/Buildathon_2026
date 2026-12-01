@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | AyuSphere{% endblock %}
+
+{% block content %}
+
+<h1>{{ tr('My Profile') }}</h1>{% if current_user.role=='doctor' %}<section class="card"><h2>Profile photograph</h2><img class="ayu-photo" data-profile-photo src="{{ url_for('appointments.photo_view',uid=current_user.id) }}" alt="Your profile photo"><form method="post" enctype="multipart/form-data" action="{{ url_for('appointments.photo_upload') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Choose a photo (JPEG, PNG or WebP, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button name="action" value="upload">Save photograph</button><button name="action" value="remove">Remove photograph</button></form><p>Photo is visible to signed-in patients and doctors when your profile is approved.</p></section>{% endif %}
+
+<div class="card">
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label>Full name</label>
+            <input name="name"
+                   value="{{ current_user.name }}"
+                   maxlength="120" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email address</label>
+            <input value="{{ current_user.email }}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Account role</label>
+            <input value="{{ current_user.role | capitalize }}"
+                   readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Phone number</label>
+            <input name="phone"
+                   value="{{ current_user.phone or '' }}"
+                   maxlength="30">
+        </div>
+
+        {% if patient %}
+
+            <h2>Medical Profile</h2>
+
+            <div class="form-group">
+                <label>Blood group</label>
+
+                <select name="blood_group">
+
+                    {% for group in [
+                        '', 'A+', 'A-', 'B+', 'B-',
+                        'AB+', 'AB-', 'O+', 'O-'
+                    ] %}
+
+                        <option value="{{ group }}"
+                            {% if patient.blood_group == group %}
+                                selected
+                            {% endif %}>
+                            {{ group or 'Unknown' }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Known allergies</label>
+                <textarea name="allergies"
+                    maxlength="3000">{{ patient.allergies or '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Existing health conditions</label>
+                <textarea name="conditions"
+                    maxlength="3000">{{ patient.conditions or '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Emergency contact name</label>
+                <input name="emergency_contact"
+                    value="{{ patient.emergency_contact or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Emergency contact number</label>
+                <input name="emergency_phone"
+                    value="{{ patient.emergency_phone or '' }}">
+            </div>
+
+        {% endif %}
+
+        {% if current_user.role == "doctor" %}
+
+            <h2>Professional Information</h2>
+
+            <div class="form-group">
+                <label>{{ tr('Specialization') }}</label>
+                <input name="specialization"
+                    value="{{ doctor.specialization or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Qualification</label>
+                <input name="qualification"
+                    value="{{ doctor.qualification or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Medical registration number</label>
+                <input name="registration_number"
+                    value="{{ doctor.registration_number or '' }}">
+            </div>
+
+            <div class="form-group"><label>Years of experience</label><input type="number" name="experience" min="0" max="80" value="{{ doctor.experience or 0 if doctor else 0 }}" required></div>
+            <div class="form-group"><label>Consultation fee (INR)</label><input type="number" name="consultation_fee" min="0" max="1000000" step="0.01" value="{{ doctor.consultation_fee or 0 if doctor else 0 }}" required></div>
+            <div class="form-group"><label>Professional biography</label><textarea name="biography" maxlength="3000">{{ doctor.biography or '' if doctor else '' }}</textarea></div>
+            <p>Save your credentials, then ask an administrator to review them. Use synthetic credentials only for academic demonstrations.</p>
+            <p>
+                Verification:
+                {{ 'Verified' if doctor.verified else 'Pending' }}
+            </p>
+
+        {% endif %}
+
+        <button class="btn" type="submit">
+            Save profile
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

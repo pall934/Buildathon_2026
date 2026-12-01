@@ -1,0 +1,1 @@
+if(location.hash.startsWith('#selection=')){try{const value=decodeURIComponent(location.hash.slice(11));history.replaceState(null,'',location.pathname+location.search);const field=document.querySelector('textarea[name="content"]');if(field)field.value=value.slice(0,2000);}catch(e){history.replaceState(null,'',location.pathname+location.search);}}

@@ -1,0 +1,192 @@
+
+{% extends "base.html" %}
+
+{% block title %}Report Details | AyuSphere{% endblock %}
+
+{% block content %}
+
+<h1>{{ report.title }}</h1>
+
+<p>{{ report.report_type }} | {{ report.report_date }}</p>
+
+<a class="btn" href="{{ url_for('reports.index') }}">
+    Back to Reports
+</a>
+
+<a class="btn"
+   href="{{ url_for('reports.download', report_id=report.id) }}">
+    Download Original
+</a>
+
+<h2 class="section-title">Extracted Report Text</h2>
+
+<div class="card">
+
+    <textarea readonly rows="12"
+        aria-label="Extracted report text">{{ report.extracted_text }}</textarea>
+
+    <p class="muted">
+        OCR output may contain errors.
+        Always check the original document.
+    </p>
+
+</div>
+
+<h2 class="section-title">Laboratory Measurements</h2>
+
+<div class="alert warning">
+    Verify every measurement and reference range against
+    the original report. A value outside its reference range
+    does not automatically indicate a disease.
+</div>
+
+{% for item in values %}
+
+<div class="card" style="margin-bottom:16px">
+
+    <h3>{{ item.test_name }}</h3>
+
+    <p>
+        Status: {{ item.status }}
+        {% if not item.verified %}
+            — Unverified OCR result
+        {% else %}
+            — User checked
+        {% endif %}
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('reports.save_value',
+                     report_id=report.id) }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input type="hidden" name="value_id"
+               value="{{ item.id }}">
+
+        <div class="form-group">
+            <label>Test name</label>
+            <input name="test_name"
+                   value="{{ item.test_name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Measured value</label>
+            <input type="number" step="any" name="value"
+                   value="{{ item.value }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Unit</label>
+            <input name="unit" value="{{ item.unit }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Reference minimum</label>
+            <input type="number" step="any"
+                   name="reference_low"
+                   value="{{ item.reference_low }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Reference maximum</label>
+            <input type="number" step="any"
+                   name="reference_high"
+                   value="{{ item.reference_high }}" required>
+        </div>
+
+        <p>
+            <label>
+                <input type="checkbox" name="verified" required>
+                I checked these values against the original report.
+            </label>
+        </p>
+
+        <button class="btn" type="submit">
+            Verify and Save
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<div class="card">
+    No structured measurements were automatically detected.
+    You can enter them manually below.
+</div>
+
+{% endfor %}
+
+<h2 class="section-title">Add Measurement Manually</h2>
+
+<div class="card">
+
+    <form method="POST"
+          action="{{ url_for('reports.save_value',
+                     report_id=report.id) }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label>Test name</label>
+            <input name="test_name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Measured value</label>
+            <input type="number" step="any"
+                   name="value" required>
+        </div>
+
+        <div class="form-group">
+            <label>Unit</label>
+            <input name="unit" required>
+        </div>
+
+        <div class="form-group">
+            <label>Reference minimum from report</label>
+            <input type="number" step="any"
+                   name="reference_low" required>
+        </div>
+
+        <div class="form-group">
+            <label>Reference maximum from report</label>
+            <input type="number" step="any"
+                   name="reference_high" required>
+        </div>
+
+        <p>
+            <label>
+                <input type="checkbox" name="verified" required>
+                I checked the original report.
+            </label>
+        </p>
+
+        <button class="btn" type="submit">
+            Add Measurement
+        </button>
+
+    </form>
+
+</div>
+
+<h2 class="section-title">Delete Report</h2>
+
+<form method="POST"
+      action="{{ url_for('reports.delete', report_id=report.id) }}"
+      onsubmit="return confirm('Permanently delete this report?')">
+
+    <input type="hidden" name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    <button class="btn btn-danger" type="submit">
+        Delete Report
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.ai-chat-window {
+    min-height: 280px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 16px;
+    border: 1px solid #94a3b8;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.ai-message {
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.ai-user {
+    background: #0f766e;
+    color: white;
+    margin-left: 12%;
+}
+
+.ai-assistant {
+    background: rgba(100,116,139,0.12);
+    margin-right: 8%;
+}
+
+.ai-source {
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.ai-examples {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+</style>
+
+<div class="page-header">
+
+    <h1>AyuSphere AI Assistant</h1>
+
+    <p>
+        Local healthcare education powered by
+        Ollama and Qwen3.
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>Local AI Status</h2>
+
+    <p id="ai-status">Checking AI connection...</p>
+
+    <button type="button"
+            class="btn btn-secondary"
+            id="check-ai">
+
+        {{ tr('Check Connection') }}
+
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h2>{{ tr('Select AI Agent') }}</h2>
+
+    <select id="ai-agent">
+
+        {% for key, agent in agents.items() %}
+
+        <option value="{{ key }}">
+            {{ agent.AGENT_NAME }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <p>
+        Personal agents use your saved records.
+        Only use synthetic data during project testing.
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>Chat with AyuSphere</h2>
+
+    <div class="ai-examples">
+
+        <button type="button"
+                class="btn btn-secondary ai-example"
+                data-question="What does a CBC test measure?">
+            Explain CBC
+        </button>
+
+        <button type="button"
+                class="btn btn-secondary ai-example"
+                data-question="What are laboratory reference ranges?">
+            Reference Ranges
+        </button>
+
+        <button type="button"
+                class="btn btn-secondary ai-example"
+                data-question="What is medication safety?">
+            {{ tr('Medication Safety') }}
+        </button>
+
+    </div>
+
+    <div id="ai-chat"
+         class="ai-chat-window"
+         aria-live="polite">
+
+        <div class="ai-message ai-assistant">
+            Hello! I am your AyuSphere healthcare
+            education assistant. Select an agent
+            and enter your question.
+        </div>
+
+    </div>
+
+    <form id="ai-form">
+
+        <input type="hidden"
+               id="ai-csrf"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+
+            <label for="ai-question">
+                {{ tr('Your Question') }}
+            </label>
+
+            <textarea id="ai-question"
+                      rows="3"
+                      maxlength="800"
+                      required
+                      placeholder="Enter your question..."></textarea>
+
+        </div>
+
+        <button type="submit"
+                id="ai-send"
+                class="btn btn-primary">
+
+            {{ tr('Ask AI') }}
+
+        </button>
+
+    </form>
+
+    <p id="ai-progress"
+       role="status"></p>
+
+</div>
+
+<div class="card">
+
+    <h2>{{ tr('Conversation History') }}</h2>
+
+    <p>
+        Previous conversations are saved locally.
+        Each new question is processed independently.
+    </p>
+
+    {% for item in history %}
+
+    <details style="margin-bottom:15px;">
+
+        <summary>
+
+            {{ item.question }}
+
+            — {{ item.agent }}
+
+        </summary>
+
+        <p style="white-space:pre-wrap;">{{ item.answer }}</p>
+
+        <small>{{ item.created_at }}</small>
+
+    </details>
+
+    {% else %}
+
+    <p>No previous conversations.</p>
+
+    {% endfor %}
+
+    <button type="button"
+            id="clear-ai-history"
+            class="btn btn-danger">
+
+        Clear Conversation History
+
+    </button>
+
+</div>
+
+<div class="card">
+
+    <h3>Important Information</h3>
+
+    <p>
+        AI responses may contain inaccurate or
+        incomplete information.
+        AyuSphere does not diagnose diseases,
+        prescribe medicines or replace professional
+        healthcare advice.
+    </p>
+
+    <p>
+        For emergencies in India, call 112.
+    </p>
+
+</div>
+
+<script src="{{ url_for(
+    'static',
+    filename='js/ai.js'
+) }}"></script>
+
+{% endblock %}

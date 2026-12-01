@@ -1,0 +1,415 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h1>Prescription #{{ record.id }}</h1>
+
+    <p>
+        {% if record.verified %}
+            User-reviewed
+        {% else %}
+            Pending Review
+        {% endif %}
+    </p>
+
+    <a class="btn btn-secondary"
+       href="{{ url_for('prescriptions.index') }}">
+        Back to Prescriptions
+    </a>
+
+    <a class="btn btn-primary"
+       href="{{ url_for(
+           'prescriptions.download',
+           prescription_id=record.id
+       ) }}">
+        Download Original
+    </a>
+
+</div>
+
+<div class="card">
+
+    <h2>Extracted Prescription Text</h2>
+
+    <p>
+        OCR output may contain errors.
+        Check the original prescription.
+    </p>
+
+    <textarea rows="12"
+              readonly
+              style="width:100%;">{{ record.extracted_text or '' }}</textarea>
+
+</div>
+
+<div class="card">
+
+    <h2>Detected Medicines</h2>
+
+    <p>
+        These are unverified OCR candidates,
+        not treatment recommendations.
+    </p>
+
+    {% for item in candidates %}
+
+    <div class="card">
+
+        <h3>{{ item.name }}</h3>
+
+        <p>Unverified OCR result</p>
+
+        <form method="POST"
+              action="{{ url_for(
+                  'prescriptions.save_medicine',
+                  prescription_id=record.id
+              ) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-group">
+
+                <label>Medicine Name</label>
+
+                <input type="text"
+                       name="name"
+                       value="{{ item.name }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Active Ingredient (if known)</label>
+
+                <input type="text"
+                       name="active_ingredient"
+                       placeholder="Check original label">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Prescribed Dosage</label>
+
+                <input type="text"
+                       name="dosage"
+                       value="{{ item.dosage }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Prescribed Frequency</label>
+
+                <input type="text"
+                       name="frequency"
+                       value="{{ item.frequency }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Detected Duration</label>
+
+                <input type="text"
+                       value="{{ item.duration }}"
+                       readonly>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Original Instructions</label>
+
+                <textarea name="instructions"
+                          rows="3">{{ item.instructions }}</textarea>
+
+            </div>
+
+            <label>
+
+                <input type="checkbox"
+                       name="verified"
+                       value="yes"
+                       required>
+
+                I checked the medicine information
+                against the original prescription.
+
+            </label>
+
+            <div style="margin-top:15px;">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Verify and Save Medicine
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+        <p>
+            No structured medicines were detected.
+            You can enter the prescribed information manually.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+<div class="card">
+
+    <h2>Add Medicine Manually</h2>
+
+    <form method="POST"
+          action="{{ url_for(
+              'prescriptions.save_medicine',
+              prescription_id=record.id
+          ) }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+
+            <label>Medicine Name</label>
+
+            <input type="text"
+                   name="name"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Active Ingredient (if known)</label>
+
+            <input type="text"
+                   name="active_ingredient">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Prescribed Dosage</label>
+
+            <input type="text"
+                   name="dosage"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Prescribed Frequency</label>
+
+            <input type="text"
+                   name="frequency"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Prescribed Instructions and Duration</label>
+
+            <textarea name="instructions"
+                      rows="3"></textarea>
+
+        </div>
+
+        <label>
+
+            <input type="checkbox"
+                   name="verified"
+                   value="yes"
+                   required>
+
+            I checked this information against
+            the original prescription.
+
+        </label>
+
+        <div style="margin-top:15px;">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Save Medicine
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Saved Medicines</h2>
+
+    {% if medicines %}
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Medicine</th>
+                    <th>Dosage</th>
+                    <th>Frequency</th>
+                    <th>Verification</th>
+                    <th>Scheduling</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for medicine in medicines %}
+
+                <tr>
+
+                    <td>{{ medicine.name }}</td>
+
+                    <td>{{ medicine.dosage }}</td>
+
+                    <td>{{ medicine.frequency }}</td>
+
+                    <td>
+
+                        {% if medicine.verified %}
+                            User checked
+                        {% else %}
+                            Unverified
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if medicine.active %}
+                            Active
+                        {% else %}
+                            Not activated
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No medicines saved yet.</p>
+
+    {% endif %}
+
+</div>
+
+<div class="card">
+
+    <h2>Complete Prescription Review</h2>
+
+    <p>
+        User review does not represent approval
+        by a doctor or pharmacist.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for(
+              'prescriptions.verify_prescription',
+              prescription_id=record.id
+          ) }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>
+
+            <input type="checkbox"
+                   name="reviewed"
+                   value="yes"
+                   required>
+
+            I reviewed the entire original prescription,
+            including any medicines missed by OCR.
+
+        </label>
+
+        <div style="margin-top:15px;">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Mark Prescription as Reviewed
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Delete Prescription</h2>
+
+    <p>
+        Prescriptions containing saved medicines
+        cannot currently be deleted.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for(
+              'prescriptions.delete',
+              prescription_id=record.id
+          ) }}"
+          onsubmit="return confirm(
+              'Delete this prescription permanently?'
+          );">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit"
+                class="btn btn-danger">
+
+            Delete Prescription
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
