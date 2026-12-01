@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyuSphere | Healthcare, Reimagined</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f7fbfa;color:#153b3b;line-height:1.7}
+a{text-decoration:none;color:inherit}
+nav{position:sticky;top:0;z-index:100;background:#ffffffed;backdrop-filter:blur(18px);border-bottom:1px solid #dcebe7;display:flex;align-items:center;justify-content:space-between;padding:18px 7%;gap:20px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:800;letter-spacing:-1px;color:#087e80}
+.logo span{color:#183b3b}
+.links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.links a:hover{color:#087e80}
+.btn{display:inline-block;padding:13px 25px;border-radius:10px;background:#087e80;color:white;font-weight:600;transition:.25s}
+.btn:hover{background:#056467;color:white;transform:translateY(-3px)}
+.outline{background:transparent;color:#087e80;border:1px solid #087e80}
+.hero{padding:100px 7%;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:60px;background:radial-gradient(ellipse at top right,#c7f2e5,transparent 60%),#f7fbfa;min-height:650px}
+.tag{display:inline-block;background:#dff5ed;color:#087e80;padding:7px 15px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px}
+h1{font-size:clamp(42px,5.5vw,78px);line-height:1.08;letter-spacing:-3px;margin:25px 0}
+h1 span{color:#087e80}
+.hero p{font-size:18px;color:#597373;max-width:580px;margin-bottom:30px}
+.actions{display:flex;gap:15px;flex-wrap:wrap}
+.visual{background:linear-gradient(145deg,#073e43,#087e80);border-radius:32px;padding:35px;color:white;box-shadow:0 30px 70px #087e8030}
+.visual small{color:#b8eee1}
+.visual h2{font-size:30px;margin:12px 0 20px}
+.preview{background:#ffffff12;border:1px solid #ffffff25;border-radius:15px;padding:20px;margin-top:14px}
+.preview strong{display:block;font-size:17px}
+.preview p{font-size:13px;color:#d0f4ed;margin:5px 0 0}
+.pulse{width:100%;height:75px;margin:15px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:white;padding:35px 7%;border-bottom:1px solid #dcebe7;text-align:center;gap:20px}
+.stats strong{font-size:36px;display:block;color:#087e80}
+.stats span{font-size:14px;color:#597373}
+section{padding:85px 7%;scroll-margin-top:90px}
+.heading{text-align:center;max-width:750px;margin:0 auto 45px}
+.heading h2{font-size:clamp(30px,4vw,46px);line-height:1.2;margin:15px 0}
+.heading p{color:#597373}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:30px;background:white;border:1px solid #dcebe7;border-radius:20px;transition:.3s}
+.card:hover{transform:translateY(-7px);box-shadow:0 15px 35px #087e8015;border-color:#8bcfc1}
+.icon{display:grid;place-items:center;width:52px;height:52px;background:#e2f5ef;border-radius:14px;font-size:25px;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:#597373;font-size:15px}
+.roles{background:#eaf6f2}
+.role-grid{grid-template-columns:repeat(4,1fr)}
+.security{background:#073e43;color:white}
+.security .heading p{color:#c4e3df}
+.security .card{background:#ffffff0d;border-color:#ffffff25}
+.security .card p{color:#c4e3df}
+.cta{text-align:center;background:linear-gradient(120deg,#087e80,#06545c);color:white;margin:45px 7%;border-radius:28px;padding:65px 25px}
+.cta h2{font-size:clamp(28px,4vw,44px);margin-bottom:15px}
+.cta p{margin-bottom:25px;color:#d7f5ee}
+.cta .btn{background:white;color:#087e80}
+footer{padding:40px 7%;background:#082f34;color:#c2dcd9}
+footer .logo,footer .logo span{color:white}
+footer p{font-size:14px;margin-top:15px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px}
+.disclaimer{border-top:1px solid #ffffff25;padding-top:20px;margin-top:25px}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding:60px 6%;gap:30px}
+.grid,.role-grid{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+.grid,.role-grid{grid-template-columns:1fr}
+nav{padding:15px 5%}
+.links{gap:12px;font-size:13px}
+.links .section-link{display:none}
+section{padding:55px 5%}
+h1{letter-spacing:-1.5px}
+.visual{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="/">✚ Ayu<span>Sphere</span></a>
+<div class="links">
+<a class="section-link" href="#features">Features</a>
+<a class="section-link" href="#roles">For Everyone</a>
+<a class="section-link" href="#privacy">Privacy</a>
+<a href="{{ url_for('auth.login') }}">Login</a>
+<a class="btn" href="{{ url_for('auth.register') }}">Get Started</a>
+</div>
+</nav>
+
+<main>
+<div class="hero">
+<div>
+<span class="tag">INTELLIGENT · ACCESSIBLE · LOCAL-FIRST</span>
+<h1>Healthcare,<br><span>reimagined.</span></h1>
+<p>One intelligent healthcare ecosystem connecting patients,
+doctors and caregivers through AI assistance, smart automation
+and accessible digital health tools.</p>
+<div class="actions">
+<a class="btn" href="{{ url_for('auth.register') }}">Get Started →</a>
+<a class="btn outline" href="#features">Explore Features</a>
+</div>
+</div>
+
+<div class="visual">
+<small>THE AYUSPHERE EXPERIENCE</small>
+<h2>Your health.<br>One connected space.</h2>
+<svg class="pulse" viewBox="0 0 400 80" role="img" aria-label="Decorative heartbeat illustration">
+<path d="M0 45 H90 L105 30 L120 55 L145 8 L165 72 L185 45 H260 L275 30 L290 55 L310 45 H400"
+fill="none" stroke="#7cf5cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="preview">
+<strong>✦ Intelligent Health Assistant</strong>
+<p>Local AI-powered healthcare information.</p>
+</div>
+<div class="preview">
+<strong>♡ Smart Medication Management</strong>
+<p>Organize medications, schedules and reminders.</p>
+</div>
+<div class="preview">
+<strong>✚ Connected Consultations</strong>
+<p>Connect with doctors through digital appointments.</p>
+</div>
+</div>
+</div>
+
+<div class="stats">
+<div><strong>27</strong><span>Registered Modules</span></div>
+<div><strong>4</strong><span>User Roles</span></div>
+<div><strong>8</strong><span>Automation Workflows</span></div>
+<div><strong>10</strong><span>Language Options</span></div>
+</div>
+
+<section id="features">
+<div class="heading">
+<span class="tag">CONNECTED HEALTHCARE</span>
+<h2>Everything you need.<br>In one ecosystem.</h2>
+<p>Designed to simplify everyday healthcare management.</p>
+</div>
+<div class="grid">
+
+<div class="card">
+<div class="icon">✦</div>
+<h3>Intelligent Healthcare AI</h3>
+<p>Local AI assistance and knowledge retrieval for accessible healthcare information.</p>
+</div>
+
+<div class="card">
+<div class="icon">📋</div>
+<h3>Medical Report Analysis</h3>
+<p>Upload reports, extract information and explore health measurements.</p>
+</div>
+
+<div class="card">
+<div class="icon">💊</div>
+<h3>Medication Management</h3>
+<p>Manage prescriptions, medication schedules and adherence records.</p>
+</div>
+
+<div class="card">
+<div class="icon">🩺</div>
+<h3>Doctor Consultations</h3>
+<p>Discover verified doctors, schedule appointments and access digital consultations.</p>
+</div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Smart Automation</h3>
+<p>Medication reminders, refill alerts, appointment notifications and caregiver updates.</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Health Analytics</h3>
+<p>Understand health trends and organize personal health history.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>Multilingual Accessibility</h3>
+<p>Multiple language options, accessible layouts and voice-based features.</p>
+</div>
+
+<div class="card">
+<div class="icon">🔍</div>
+<h3>HealthLens</h3>
+<p>A browser extension designed to help users understand online healthcare information.</p>
+</div>
+
+<div class="card">
+<div class="icon">♡</div>
+<h3>Caregiver Support</h3>
+<p>Consent-based family health monitoring and connected care management.</p>
+</div>
+
+</div>
+</section>
+
+<section class="roles" id="roles">
+<div class="heading">
+<span class="tag">BUILT FOR EVERYONE</span>
+<h2>One platform. Four experiences.</h2>
+<p>Dedicated tools for every participant in the healthcare ecosystem.</p>
+</div>
+
+<div class="grid role-grid">
+<div class="card">
+<div class="icon">♡</div>
+<h3>Patients</h3>
+<p>Manage personal health, reports, medications and appointments.</p>
+</div>
+<div class="card">
+<div class="icon">🩺</div>
+<h3>Doctors</h3>
+<p>Manage consultations, availability and patient care.</p>
+</div>
+<div class="card">
+<div class="icon">🤝</div>
+<h3>Caregivers</h3>
+<p>Support loved ones through authorized health monitoring.</p>
+</div>
+<div class="card">
+<div class="icon">🛡</div>
+<h3>Administrators</h3>
+<p>Manage verification, system oversight and audit activity.</p>
+</div>
+</div>
+</section>
+
+<section class="security" id="privacy">
+<div class="heading">
+<span class="tag">PRIVACY BY DESIGN</span>
+<h2>Your health information matters.</h2>
+<p>AyuSphere is designed around local-first processing and responsible access to health information.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Local-first AI</h3>
+<p>Designed to process AI requests using locally hosted models.</p>
+</div>
+<div class="card">
+<h3>Consent-based Sharing</h3>
+<p>Control authorized access to personal health records.</p>
+</div>
+<div class="card">
+<h3>Accountability</h3>
+<p>Role-based access controls and system audit activity.</p>
+</div>
+</div>
+</section>
+
+<div class="cta">
+<h2>A smarter approach to everyday healthcare.</h2>
+<p>Discover your connected healthcare workspace.</p>
+<a class="btn" href="{{ url_for('auth.register') }}">Create Your Account →</a>
+</div>
+</main>
+
+<footer>
+<a class="logo" href="/">✚ Ayu<span>Sphere</span></a>
+<p>Intelligent healthcare. Connected experiences.</p>
+<div class="footer-links">
+<a href="#features">Features</a>
+<a href="#privacy">Privacy</a>
+<a href="{{ url_for('auth.login') }}">Login</a>
+<a href="https://github.com/pall934/Buildathon_2026">GitHub</a>
+</div>
+<p class="disclaimer">AyuSphere is an academic healthcare technology prototype.
+AI-generated information is not a substitute for professional medical advice,
+diagnosis or treatment. Language coverage and feature availability may vary.</p>
+<p>© 2026 AyuSphere.</p>
+</footer>
+
+</body>
+</html>

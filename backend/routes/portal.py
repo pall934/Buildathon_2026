@@ -22,7 +22,7 @@ def home():
     if current_user.is_authenticated:
         return redirect(url_for("portal.dashboard"))
 
-    return redirect(url_for("auth.login"))
+    return render_template("home.html")
 
 
 @portal.route("/dashboard")
