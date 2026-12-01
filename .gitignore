@@ -1,0 +1,64 @@
+# Virtual environments
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.secret_key
+*.key
+*.pem
+automation/credentials/
+
+# Private data and local storage
+database/
+uploads/
+exports/
+backups/
+logs/
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary development scripts
+/install_stage*.py
+/ayusphere_*.py
+!/ayusphere_final_setup.py
+!/ayusphere_final_tests.py
+/stage13_*.py
+
+# Temporary review reports
+/*review*.txt
+/sidebar_audit*.txt
+/final_test_results.txt
+
+# Sample medical documents - review before publishing
+/Sample_*.pdf
+
+# Runtime files
+.launcher.lock
+*.log
+*.lock
+*.bak
+*.zip
+
+# External tools
+node_modules/
+AyuSphere-Tools/
+ollama-models/
+n8n-data/
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store 
+# Temporary source backups 
+*_backup 
+*.backup 
+*.old
